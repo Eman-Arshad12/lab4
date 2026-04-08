@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h1>Welcome, {{ username }}!</h1>
+  <p class="note">Use the chat panel to ask programming questions, paste code for review, or upload a supported code file.</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Ask a Programming Question</h2>
+    <form method="post">
+      <label for="question">Question</label>
+      <textarea id="question" name="question" placeholder="Example: How can I fix this lambda error in Python?">{{ question }}</textarea>
+      <button name="ask_question" type="submit">Send Question</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Code Review from Paste</h2>
+    <form method="post">
+      <label for="snippet">Paste code here</label>
+      <textarea id="snippet" name="snippet" placeholder="Paste your code to review">{{ snippet }}</textarea>
+      <button name="review_snippet" type="submit">Review Snippet</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Upload a Code File</h2>
+    <form method="post" enctype="multipart/form-data">
+      <label for="code_file">Choose file</label>
+      <input id="code_file" name="code_file" type="file" accept=".py,.txt,.js,.ts,.json,.md,.java,.go,.rs,.cpp,.c,.h,.cs" />
+      <button name="review_file" type="submit">Review File</button>
+    </form>
+  </div>
+</div>
+
+{% if result %}
+<div class="card">
+  <h2>Result</h2>
+  <p><strong>Action:</strong> {{ action|capitalize }}</p>
+  {% if filename %}
+    <p><strong>File:</strong> {{ filename }}</p>
+  {% endif %}
+  <pre style="white-space: pre-wrap; background: #f8fafc; padding: 18px; border-radius: 14px; border: 1px solid #d1d5db;">{{ result }}</pre>
+</div>
+{% endif %}
+{% endblock %}
